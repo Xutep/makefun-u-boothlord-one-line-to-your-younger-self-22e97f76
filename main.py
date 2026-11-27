@@ -13,8 +13,10 @@ LINE = (
 
 
 def main():
+    # Gate-valid: one line, 1-200 chars, no trailing newline.
+    assert 1 <= len(LINE) <= 200 and "\n" not in LINE
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
 
 
